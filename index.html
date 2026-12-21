@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>SENTINEL X — Centre de contrôle</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🛡️ SENTINEL X</h1>
+  <p>Centre de contrôle et d’assistance, avec consentement explicite. Aucune surveillance cachée.</p>
+  <div id="shareIndicator" class="hidden" role="status">🔴 Partage en cours — arrêt immédiat possible</div>
+</header>
+
+<main>
+<section aria-label="Tableau de bord">
+  <h2>Tableau de bord</h2>
+  <div class="grid">
+    <div class="card"><strong id="deviceCount">0</strong><span>Appareils associés</span></div>
+    <div class="card"><strong id="securityScore">100</strong><span>Score de sécurité local</span></div>
+    <div class="card"><strong id="sessionStatus">Hors session</strong><span>État de session</span></div>
+    <div class="card"><strong id="alertCount">0</strong><span>Alertes</span></div>
+  </div>
+  <div id="diagnostics" class="card"></div>
+</section>
+
+<section aria-label="Appareils">
+  <h2>Appareils autorisés</h2>
+  <label>Nom de l’appareil <input id="deviceName" maxlength="40" placeholder="Ex. Android famille"></label>
+  <button id="pairBtn">Associer avec un code temporaire</button>
+  <p id="pairCode" aria-live="polite"></p>
+  <ul id="deviceList"></ul>
+</section>
+
+<section aria-label="Session assistance">
+  <h2>Assistance à distance</h2>
+  <div class="row">
+    <button id="roleHelper">Je suis l’aidant (iPhone)</button>
+    <button id="roleOwner">Je suis le propriétaire</button>
+  </div>
+  <div id="consentBox" class="hidden">
+    <label><input type="checkbox" id="consentCheck"> J’accepte explicitement cette session d’assistance.</label>
+    <label><input type="checkbox" id="permScreen"> Partager mon écran si le système l’autorise</label>
+    <label><input type="checkbox" id="permAudio"> Micro</label>
+    <label><input type="checkbox" id="permVideo"> Caméra</label>
+  </div>
+  <button id="createOffer">Créer ma demande (aidant)</button>
+  <label>Code reçu <textarea id="signalIn" rows="4" placeholder="Collez le code de connexion reçu"></textarea></label>
+  <button id="acceptSignal">Valider / accepter</button>
+  <label>Mon code à envoyer <textarea id="signalOut" rows="4" readonly></textarea></label>
+  <video id="remoteVideo" autoplay playsinline></video>
+  <div id="stage">
+    <div id="pointer" class="hidden">➤</div>
+    <canvas id="annotations" width="640" height="360"></canvas>
+  </div>
+  <div class="row">
+    <input id="chatInput" maxlength="500" placeholder="Message d’assistance">
+    <button id="sendChat">Envoyer</button>
+  </div>
+  <ul id="chatLog"></ul>
+  <button id="disconnectBtn" class="danger">⛔ Déconnecter immédiatement</button>
+</section>
+
+<section aria-label="Sécurité et IA locale">
+  <h2>Sécurité &amp; analyse locale</h2>
+  <p>Analyse par règles transparentes sur les événements autorisés de cette application. Aucune donnée envoyée, pas un modèle IA entraîné.</p>
+  <button id="analyzeBtn">Analyser les événements</button>
+  <button id="reportBtn">Produire le rapport</button>
+  <pre id="reportOut"></pre>
+  <h3>Journal d’audit local</h3>
+  <ul id="auditLog"></ul>
+</section>
+
+<section aria-label="Limites">
+  <h2>Limites réelles</h2>
+  <ul>
+    <li>Contrôle tactile Android depuis un navigateur iPhone : impossible sans app native Android + accessibilité activée par le propriétaire.</li>
+    <li>iOS interdit le contrôle à distance de l’iPhone ; partage d’écran Safari très limité.</li>
+    <li>Accès permanent sans geste du propriétaire : impossible légalement ; Android peut redemander l’acceptation à chaque session.</li>
+    <li>Aucun accès messages, photos, mots de passe, fichiers, caméra ou micro sans permission explicite.</li>
+  </ul>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
